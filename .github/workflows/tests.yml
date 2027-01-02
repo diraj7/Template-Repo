@@ -2,12 +2,6 @@ name: Repository Tests
 
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - ".github/tests/**"
-      - ".github/workflows/guac-analysis.yml"
-      - ".github/workflows/tests.yml"
-      - "docs/guac.md"
   push:
     branches: [main]
     paths:

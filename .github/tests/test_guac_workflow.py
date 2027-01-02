@@ -164,7 +164,8 @@ class GuacWorkflowValidationTest(unittest.TestCase):
 
     def test_pr_ci_workflow_runs_unittest_discovery(self) -> None:
         ci_text = TESTS_WORKFLOW_PATH.read_text(encoding="utf-8")
-        self.assertIn("pull_request:", ci_text)
+        self.assertRegex(ci_text, r"(?m)^  pull_request:\s*\n  push:",
+                         "CI must run on every pull request, without path or branch filters")
         self.assertIn("python3 -B -m unittest discover -s .github/tests -v", ci_text)
         self.assertIn("permissions:\n  contents: read\n", ci_text)
 
